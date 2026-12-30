@@ -1552,7 +1552,7 @@ export default function OracleInteractionPage() {
                       return (
                         <button 
                           onClick={handleApproveTokens} 
-                          disabled={isApproving || isPending || isConfirming || parsedDepositAmount === null || !isConnected}
+                          disabled={isApproving || isPending || isConfirming || (parsedDepositAmount === null || parsedDepositAmount <= BigInt(0)) || !isConnected}
                           className="w-full h-12 rounded-xl bg-white text-black hover:bg-zinc-200 font-mono text-xs font-semibold tracking-wider active:scale-[0.98] transition-all flex items-center justify-center space-x-2 disabled:opacity-40"
                         >
                           {(isApproving || isPending || isConfirming) ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <CheckCircle className="h-3.5 w-3.5" />}
@@ -1563,7 +1563,7 @@ export default function OracleInteractionPage() {
                       return (
                         <button 
                           onClick={handleDepositTokens} 
-                          disabled={isDepositing || isPending || isConfirming || parsedDepositAmount === null || !isConnected}
+                          disabled={isDepositing || isPending || isConfirming || (parsedDepositAmount === null || parsedDepositAmount <= BigInt(0)) || !isConnected}
                           className="w-full h-12 rounded-xl bg-white text-black hover:bg-zinc-200 font-mono text-xs font-semibold tracking-wider active:scale-[0.98] transition-all flex items-center justify-center space-x-2 disabled:opacity-40"
                         >
                           {(isDepositing || isPending || isConfirming) ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Wallet className="h-3.5 w-3.5" />}
